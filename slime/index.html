@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="./assets/telegram-web-app.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f7a5a" />
+    <title>Slime Swoosh</title>
+    <style>html, body { margin: 0; height: 100%; overflow: hidden; background: #2f7a5a; }
+      /* Поверх #app: пока игра ждёт площадку, он уже закрашен фоном, хотя ещё пуст. */
+      #loader { position: fixed; z-index: 99; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #7fe0a4, #2f7a5a 70%); }
+      /* Слайм из чистого CSS: виден раньше, чем скачается игра. */
+      #loader i { position: relative; width: 104px; height: 80px; border-radius: 50% 50% 34% 34% / 72% 72% 28% 28%; background: radial-gradient(ellipse at 32% 22%, #fff 0 9%, #0000 11%), radial-gradient(circle at 36% 56%, #1d3d24 0 7%, #0000 8%), radial-gradient(circle at 64% 56%, #1d3d24 0 7%, #0000 8%), linear-gradient(#b8f58a, #4fc84a); box-shadow: inset 0 0 0 4px #1f7a3a; transform-origin: 50% 100%; animation: jelly .8s infinite; }
+      @keyframes jelly { 0%, 100% { transform: scale(1.14, .84); } 45% { transform: translateY(-34px) scale(.92, 1.1); } }</style>
+    <script defer src="./assets/game.js"></script>
+  </head>
+  <body oncontextmenu="return false">
+    <div id="loader"><i></i></div>
+    <div id="app"></div>
+  </body>
+</html>
