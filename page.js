@@ -1,32 +1,26 @@
 {
-  const { games, metrika, telegram, youtube } = window.NESK;
+  const { games, counter, telegram, youtube } = window.NESK;
   const $ = (id) => document.getElementById(id);
   const EN = {
     title: 'Nesk games', all: 'All games', random: 'Pick a random one', play: 'Play',
     ask: 'Which one did you like most?',
     askText: 'Tell us on Telegram, new games show up there too. Videos and streams are on YouTube.',
     foot: 'The games open on Playgama and are free to play.',
-    counted: 'Visits are counted with Yandex Metrica.',
+    counted: 'Visits are counted with GoatCounter, without cookies.',
   };
   const RU = { title: document.title, play: 'Играть' };
   document.querySelectorAll('[data-t]').forEach((el) => { RU[el.dataset.t] = el.textContent; });
 
-  // Откуда пришёл игрок: ссылка вида ?from=youtube, иначе сайт, с которого перешли.
-  const from = (() => {
-    const tag = new URLSearchParams(location.search).get('from');
-    if (tag) return tag.slice(0, 40);
-    try { return new URL(document.referrer).hostname; } catch { return 'direct'; }
-  })();
-  // В Метрике это отчёт «Параметры визитов»: откуда пришли, что нажали. Цели настраивать не нужно.
-  const track = (params) => { if (metrika) window.ym(metrika, 'params', params); };
-  if (metrika) {
-    window.ym = function () { (window.ym.a ??= []).push(arguments); };
-    window.ym.l = Date.now();
+  // Откуда пришёл игрок: ссылка вида ?from=youtube. Без метки GoatCounter сам видит сайт, с которого перешли.
+  const from = new URLSearchParams(location.search).get('from')?.slice(0, 40);
+  // Нажатие в GoatCounter видно отдельной строкой, например play-duck, а в ней источник.
+  const track = (name) => window.goatcounter?.count?.({ path: name, title: name, event: true, referrer: from || document.referrer });
+  if (counter) {
+    window.goatcounter = { endpoint: `https://${counter}.goatcounter.com/count`, referrer: from, no_events: true };
     const s = document.createElement('script');
     s.async = true;
-    s.src = 'https://mc.yandex.ru/metrika/tag.js';
+    s.src = 'count.js';
     document.head.append(s);
-    window.ym(metrika, 'init', { clickmap: false, trackLinks: true, accurateTrackBounce: true, webvisor: false });
     $('counted').hidden = false;
   }
 
@@ -65,11 +59,10 @@
   };
   roll();
 
-  track({ from, lang });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[target]');
     if (!a) return;
-    track(a.dataset.game ? { play: a.dataset.game, playFrom: { [from]: a.dataset.game } } : { link: a.id });
+    track(a.dataset.game ? `play-${a.dataset.game}` : `link-${a.id}`);
     if (a.id === 'random') setTimeout(roll);
   });
 
