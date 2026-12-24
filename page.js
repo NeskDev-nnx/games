@@ -1,11 +1,12 @@
 {
-  const { games, stats, telegram, youtube } = window.NESK;
+  const { games, metrika, telegram, youtube } = window.NESK;
   const $ = (id) => document.getElementById(id);
   const EN = {
     title: 'Nesk games', all: 'All games', random: 'Pick a random one', play: 'Play',
     ask: 'Which one did you like most?',
     askText: 'Tell us on Telegram, new games show up there too. Videos and streams are on YouTube.',
     foot: 'The games open on Playgama and are free to play.',
+    counted: 'Visits are counted with Yandex Metrica.',
   };
   const RU = { title: document.title, play: 'Играть' };
   document.querySelectorAll('[data-t]').forEach((el) => { RU[el.dataset.t] = el.textContent; });
@@ -16,9 +17,18 @@
     if (tag) return tag.slice(0, 40);
     try { return new URL(document.referrer).hostname; } catch { return 'direct'; }
   })();
-  const track = (event, game) => {
-    if (stats) navigator.sendBeacon(stats, JSON.stringify({ event, game, from, lang }));
-  };
+  // В Метрике это отчёт «Параметры визитов»: откуда пришли, что нажали. Цели настраивать не нужно.
+  const track = (params) => { if (metrika) window.ym(metrika, 'params', params); };
+  if (metrika) {
+    window.ym = function () { (window.ym.a ??= []).push(arguments); };
+    window.ym.l = Date.now();
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.append(s);
+    window.ym(metrika, 'init', { clickmap: false, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+    $('counted').hidden = false;
+  }
 
   const media = (g, eager) => `<span class="media">
     <img src="media/${g.id}.webp" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
@@ -55,11 +65,11 @@
   };
   roll();
 
-  track('open');
+  track({ from, lang });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[target]');
     if (!a) return;
-    track(a.dataset.game ? 'play' : a.id, a.dataset.game);
+    track(a.dataset.game ? { play: a.dataset.game, playFrom: { [from]: a.dataset.game } } : { link: a.id });
     if (a.id === 'random') setTimeout(roll);
   });
 
