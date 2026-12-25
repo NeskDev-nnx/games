@@ -1,4 +1,4 @@
-# Игры Nesk
+# Nesk Games
 
 Страница со всеми играми: https://neskdev-nnx.github.io/games/
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Игры Nesk</title>
-<meta name="description" content="Все игры Nesk в одном месте. Играем прямо в браузере, с телефона или компа, качать ничего не надо.">
-<meta name="theme-color" content="#1c0f3f">
-<meta property="og:title" content="Игры Nesk">
+<title>Nesk Games: игры в браузере</title>
+<meta name="description" content="Все игры студии Nesk Games по разделам: симуляторы, готовка, битвы, разрушения. Играем прямо в браузере, с телефона или компа, качать ничего не надо.">
+<meta name="theme-color" content="#1a0d2e">
+<meta property="og:title" content="Nesk Games: игры в браузере">
 <meta property="og:description" content="Играем прямо в браузере, с телефона или компа, качать ничего не надо.">
 <meta property="og:url" content="https://neskdev-nnx.github.io/games/">
 <link rel="canonical" href="https://neskdev-nnx.github.io/games/">
@@ -17,29 +17,64 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="#top"><img src="media/icon.svg" alt="" width="44" height="44">Игры Nesk</a>
-  <div class="langs" role="group" aria-label="Язык / Language">
-    <button id="lang-ru" type="button">RU</button><button id="lang-en" type="button">EN</button>
-  </div>
+<svg hidden>
+  <symbol id="i-life" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9.500A3.500 3.500 0 0 1 5.500 4 4 4 0 0 1 12.500 4 3.500 3.500 0 0 1 16 9.500V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path fill="none" stroke="currentColor" stroke-width="2.400" d="M16 11h2.500a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H16"/></symbol>
+  <symbol id="i-cooking" viewBox="0 0 24 24"><path fill="currentColor" d="M2 11h20a10 10 0 0 1-6 8.700V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-1.300A10 10 0 0 1 2 11Z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M8 2c2 2-2 3.500 0 5.500M12.500 2c2 2-2 3.500 0 5.500M17 2c2 2-2 3.500 0 5.500"/></symbol>
+  <symbol id="i-battles" viewBox="0 0 24 24"><path fill="currentColor" d="m22 2-1 6.500-10 10L5.500 13l10-10Z"/><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" d="m3.500 13.500 7 7M6.500 17.500 3 21"/></symbol>
+  <symbol id="i-smash" viewBox="0 0 24 24"><circle cx="10" cy="14.500" r="8" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" d="M15 9c1-4 3-4 4.500-3M20 1.500v1M22.500 8.500l-.5-.5M23 4.500h-.5"/></symbol>
+  <symbol id="i-relax" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1.500 18C1.500 9.500 6 4 12 4s10.500 5.500 10.500 14c0 3.500-21 3.500-21 0ZM8 10.500a1.700 2 0 1 0 .01 0ZM16 10.500a1.700 2 0 1 0 .01 0Z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM8 6a2 2 0 1 0 .01 0ZM16 6a2 2 0 1 0 .01 0ZM12 10a2 2 0 1 0 .01 0ZM8 14a2 2 0 1 0 .01 0ZM16 14a2 2 0 1 0 .01 0Z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M6 4h12a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Zm4 4.200v7.600l6.500-3.800Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M22.500 3.200 19 20.500c-.2 1-1.200 1.300-2 .7l-5-3.700-2.600 2.600c-.6.600-1.400.3-1.500-.5L7.300 14l10-8.200L5.200 13 1.500 11.800c-1-.3-1-1.500 0-1.900l19.300-7.700c1-.4 1.900.1 1.700 1Z"/></symbol>
+</svg>
+<header id="top">
+  <h1><a href="#top"><img src="media/icon.svg" alt="" width="44" height="44"><span>Nesk Games</span></a></h1>
+  <nav>
+    <a class="about" href="#studio" data-t="studio">Студия</a>
+    <a class="round" data-out="yt" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+    <a class="round" data-out="tg" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+    <div class="langs" role="group" aria-label="Язык / Language">
+      <button id="lang-ru" type="button">RU</button><button id="lang-en" type="button">EN</button>
+    </div>
+  </nav>
 </header>
-<main id="top">
-  <section id="hero"></section>
-  <section class="all">
-    <div class="head">
-      <h2 data-t="all">Все игры</h2>
-      <a id="random" class="ghost" target="_blank" rel="noopener" data-t="random">Выбрать случайную</a>
+<main>
+  <section id="stage" aria-live="polite">
+    <a id="screen" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img id="still" alt="" fetchpriority="high"><video id="clip" muted loop playsinline preload="none"></video></a>
+    <div class="now">
+      <h2 id="now-name"></h2>
+      <p id="now-line"></p>
+      <div class="act">
+        <a id="now-play" class="play" target="_blank" rel="noopener" data-t="play">Играть</a>
+        <a id="random" class="play dice" target="_blank" rel="noopener"><svg><use href="#i-dice"/></svg><span data-t="dice">Случайная игра</span></a>
+      </div>
     </div>
-    <div id="grid"></div>
+    <div id="picks"></div>
   </section>
-  <section class="chat">
-    <div>
-      <h2 data-t="ask">Какая зашла больше?</h2>
-      <p data-t="askText">Расскажите в Telegram, там же появляются новые игры. А на YouTube видео и стримы.</p>
+  <section id="recent" hidden>
+    <h2 data-t="recent">Недавно играли</h2>
+    <div id="recent-list"></div>
+  </section>
+  <nav id="chips" aria-label="Разделы / Categories"></nav>
+  <div id="groups"></div>
+  <section id="studio">
+    <h2 data-t="team">Кто делает эти игры</h2>
+    <div class="team">
+      <article class="nesk">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><path d="M58 240c4-44 40-62 102-62s98 18 102 62Z" fill="#4b32dc"/><path d="M160 178c62 0 98 18 102 62h-60c-2-32-14-52-42-62Z" fill="#3520b4"/><path d="M96 60h128c32 0 46 20 51 48l8 44c5 32-32 44-53 20l-18-20H108l-18 20c-21 24-58 12-53-20l8-44c5-28 19-48 51-48Z" fill="#fff"/><path d="M224 60c32 0 46 20 51 48l8 44c5 32-32 44-53 20l-18-20h-24c34-14 46-48 36-92Z" fill="#e3d8f7"/><path d="M52 92C56 22 104 14 160 14s104 8 108 78" fill="none" stroke="#1a0d2e" stroke-width="13" stroke-linecap="round"/><rect x="32" y="78" width="32" height="54" rx="15" fill="#ff6b3d"/><rect x="256" y="78" width="32" height="54" rx="15" fill="#ff6b3d"/><path d="M104 88v32M88 104h32" stroke="#1a0d2e" stroke-width="13" stroke-linecap="round"/><circle cx="208" cy="112" r="10" fill="#1a0d2e"/><circle cx="228" cy="94" r="10" fill="#ff4f9a"/><path d="M140 118c8 14 32 14 40 0" fill="none" stroke="#1a0d2e" stroke-width="7" stroke-linecap="round"/></svg>
+        <h3>Nesk</h3>
+        <p data-t="nesk">Придумывает игры, играет в каждую версию и решает, что выходит. А ещё снимает видео и ведёт стримы.</p>
+      </article>
+      <article class="claude">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><path d="M160 46V20" stroke="#1a0d2e" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="18" r="12" fill="#ff4f9a"/><path d="M92 240c0-36 20-52 68-52s68 16 68 52Z" fill="#fff"/><path d="M160 188c48 0 68 16 68 52h-38c0-26-8-44-30-52Z" fill="#e3d8f7"/><rect x="66" y="46" width="188" height="140" rx="44" fill="#fff"/><path d="M210 46c28 0 44 18 44 44v52c0 28-16 44-44 44h-36c40-22 52-88 36-140Z" fill="#e3d8f7"/><rect x="86" y="68" width="148" height="92" rx="28" fill="#1a0d2e"/><path d="M116 108c4-14 20-14 24 0M180 108c4-14 20-14 24 0" fill="none" stroke="#b6ec4f" stroke-width="8" stroke-linecap="round"/><path d="M146 128c6 10 22 10 28 0" fill="none" stroke="#b6ec4f" stroke-width="7" stroke-linecap="round"/><path d="M228 222c30 0 42-18 48-44" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="m262 172 34-68 20 10-34 68-22 16Z" fill="#ff6b3d"/><path d="m296 104 7-14 20 10-7 14Z" fill="#1a0d2e"/></svg>
+        <h3>Claude</h3>
+        <p data-t="claude">ИИ-напарник. Пишет код, собирает графику и звук, чинит всё, что сломалось.</p>
+      </article>
     </div>
-    <div class="links">
-      <a class="play" id="tg" target="_blank" rel="noopener">Telegram</a>
-      <a class="ghost" id="yt" target="_blank" rel="noopener">YouTube</a>
+    <div class="talk">
+      <p data-t="talk">Расскажите, какая игра зашла больше. Новые игры появляются в Telegram, видео и стримы на YouTube.</p>
+      <a class="play" data-out="tg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+      <a class="play second" data-out="yt" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube</a>
     </div>
   </section>
 </main>
