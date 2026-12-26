@@ -1,6 +1,7 @@
 // Список игр страницы. Новая игра = запись здесь и файлы в media/:
 // <id>.webp (обложка 960×540), <id>-s.webp (квадрат 480×480), <id>.mp4 (ролик без звука).
-// Главным играм (main) нужен ещё <id>-stage.webp: первый кадр ролика.
+// Главным играм (main) нужны ещё <id>-stage.webp (первый кадр ролика) и <id>-wide.mp4 (тот же ролик 1600 px для ПК).
+// Первая игра раздела из трёх или четырёх показывается крупно.
 window.NESK = {
   // Код сайта в GoatCounter: XXX из адреса XXX.goatcounter.com. Пусто = счётчик выключен.
   counter: '',
@@ -14,7 +15,7 @@ window.NESK = {
     { id: 'cooking', bg: '#ff6b3d', ink: '#1a0d2e', tint: '#ff8a63', ru: ['Готовка', 'Уличная еда: жарим, льём и пачкаемся.'], en: ['Cooking', 'Street food: fry it, pour it, make a mess.'] },
     { id: 'battles', bg: '#4b32dc', ink: '#fff', tint: '#a596ff', ru: ['Битвы', 'Каменные великаны, толпы и город на черепахе.'], en: ['Battles', 'Stone giants, huge crowds and a city on a turtle.'] },
     { id: 'smash', bg: '#ffcf33', ink: '#1a0d2e', tint: '#ffcf33', ru: ['Разрушения', 'Когда надо всё сломать и никому за это ничего не будет.'], en: ['Destruction', 'For when you need to break things and get away with it.'] },
-    { id: 'relax', bg: '#4fcdee', ink: '#1a0d2e', tint: '#4fcdee', ru: ['Залипательные', 'Включил на минутку, а прошёл час.'], en: ['Hard to put down', 'Just for a minute, and there goes the evening.'] },
+    { id: 'relax', bg: '#4fcdee', ink: '#1a0d2e', tint: '#4fcdee', ru: ['Залипательные', 'Кликеры и головоломки. Включил на минутку, а прошёл час.'], en: ['Hard to put down', 'Clickers and puzzles. Just for a minute, and there goes the evening.'] },
   ],
   games: [
     { id: 'tavern', group: 'life', url: 'https://playgama.ai/play/uts4ycy3mjs5jg', name: { ru: 'У Кривой Сосны', en: 'The Crooked Pine' },

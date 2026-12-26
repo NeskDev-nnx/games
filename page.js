@@ -35,7 +35,7 @@
   const card = (g, wide) => `<a class="card${wide ? ' wide' : ''}" id="${g.id}" data-game="${g.id}" href="${g.url}" target="_blank" rel="noopener">
     <span class="pic"><picture>${wide ? '' : `<source media="(max-width: 640px)" srcset="media/${g.id}-s.webp">`}<img src="media/${g.id}.webp" alt="" loading="lazy" width="960" height="540"></picture>
     <video data-src="media/${g.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-    <h3 data-name="${g.id}"></h3><p data-line="${g.id}"></p></a>`;
+    <div class="txt"><h3 data-name="${g.id}"></h3><p data-line="${g.id}"></p><svg class="go" aria-hidden="true"><use href="#i-play"/></svg></div></a>`;
   const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const paint = (c) => `style="--bg:${c.bg};--ink:${c.ink};--tint:${c.tint}"`;
   $('groups').innerHTML = groups.map((c) => {
@@ -48,6 +48,7 @@
   $('picks').innerHTML = main.map((id) => `<button type="button" data-pick="${id}"><img src="media/${id}-s.webp" width="480" height="480" alt=""></button>`).join('');
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  const big = matchMedia('(min-width: 861px)').matches;
   let lang;
   let now;
   const clip = $('clip');
@@ -59,7 +60,7 @@
     now = id;
     $('still').src = `media/${id}-stage.webp`;
     clip.classList.remove('on');
-    if (!calm) clip.src = `media/${id}.mp4`;
+    if (!calm) clip.src = `media/${id}${big ? '-wide' : ''}.mp4`;
     for (const a of [$('screen'), $('now-play')]) { a.href = game(id).url; a.dataset.game = id; }
     document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === id));
     label();
